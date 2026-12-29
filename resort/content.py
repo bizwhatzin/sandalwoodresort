@@ -47,8 +47,8 @@ NEARBY = [
     ("Lockhart Gap", "A viewpoint on the road from Munnar, good for a stop on the way in."),
     ("Mathikettan Shola National Park", "Protected hill forest near the reservoir."),
     ("Chathurangapara", "A windy ridge lined with wind turbines, looking down over the farmland of Tamil Nadu."),
-    ("Kattadipara", "A quiet hilltop for people who like a trek. The last part of the way is rough."),
-    ("Suspension bridge, Munnar", "A hanging bridge to walk across, with the river below."),
+    ("Kattadipara, Idukki", "A quiet hilltop for people who like a trek. The last part of the way is rough."),
+    ("Suspension bridge near Munnar", "A hanging bridge to walk across, with the river below."),
     ("Ramakkalmedu", "One of the windiest hilltops in Idukki, known for its giant Kuravan and Kurathi statue."),
     ("Kambam grape gardens, Theni", "Vineyards on the Tamil Nadu side of the hills, where you can walk among the vines."),
 ]
