@@ -1,0 +1,21 @@
+{% extends "resort/staff_base.html" %}{% load static %}
+{% block title %}Staff login{% endblock %}
+{% block body %}login{% endblock %}
+{% block content %}
+<div class="login-view" style="background-image:url({% static 'resort/img/panorama.webp' %})"></div>
+<main>
+  <a href="{% url 'home' %}"><img src="{% static 'resort/img/logo-white.png' %}" width="606" height="208" alt="Sandalwood Resorts, back to the website"></a>
+  <form method="post">
+    {% csrf_token %}
+    <h1>Staff login</h1>
+    <p>Sign in to see guest enquiries.</p>
+    {% if form.errors %}<p class="problem" role="alert">That username and password don't match a staff account. Check both and try again.</p>{% endif %}
+    <label for="id_username">Username</label>
+    <input id="id_username" name="username" autocomplete="username" autocapitalize="none" value="{{ form.username.value|default:'' }}" required autofocus>
+    <label for="id_password">Password</label>
+    <input id="id_password" name="password" type="password" autocomplete="current-password" required>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="main">Log in</button>
+  </form>
+</main>
+{% endblock %}

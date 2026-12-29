@@ -1,0 +1,13 @@
+db.sqlite3
+staticfiles/
+__pycache__/
+.venv/
+
+# Secrets and local Vercel files
+.env*
+.vercel/
+
+# Old copies and one-off update scripts
+backup_*/
+opennewwebsite.py
+update_site.py

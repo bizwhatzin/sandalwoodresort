@@ -1,0 +1,49 @@
+{% extends "resort/staff_base.html" %}{% load static %}
+{% block title %}Enquiries{% endblock %}
+{% block content %}
+<header>
+  <a href="{% url 'home' %}"><img src="{% static 'resort/img/logo-white.png' %}" width="606" height="208" alt="Sandalwood Resorts website"></a>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<span>{{ user.get_username }}</span><button>Log out</button></form>
+</header>
+<main class="board">
+  <div class="head">
+    <h1>Guest enquiries</h1>
+    <p>{{ arriving }} arriving in the next 7 days</p>
+  </div>
+  {% for m in messages %}<p class="done" role="status">{{ m }}</p>{% endfor %}
+  <div class="tools">
+    <nav aria-label="Filter enquiries">{% for key, label, count in tabs %}<a href="?show={{ key }}{% if search %}&amp;q={{ search|urlencode }}{% endif %}"{% if key == show %} aria-current="page"{% endif %}>{{ label }} <b>{{ count }}</b></a>{% endfor %}</nav>
+    <form role="search"><input type="hidden" name="show" value="{{ show }}"><input type="search" name="q" value="{{ search }}" placeholder="Name or phone" aria-label="Search by name or phone"><button>Search</button></form>
+  </div>
+  {% if page.object_list %}
+  <table>
+    <thead><tr><th>Guest</th><th>Check-in</th><th>Check-out</th><th class="n">Nights</th><th class="n">Adults</th><th class="n">Children</th><th class="n">Infants</th><th>Received</th><th><span class="sr">Action</span></th></tr></thead>
+    <tbody>
+    {% for e in page %}<tr{% if e.answered %} class="answered"{% endif %}>
+      <td class="who"><strong>{{ e.name }}</strong>{% if e.phone %}<a href="tel:{{ e.phone|cut:' ' }}">{{ e.phone }}</a>{% endif %}{% if e.message %}<p>{{ e.message }}</p>{% endif %}</td>
+      <td data-l="Check-in">{{ e.check_in|date:"D j M Y" }}</td>
+      <td data-l="Check-out">{{ e.check_out|date:"D j M Y" }}</td>
+      <td class="n" data-l="Nights">{{ e.nights }}</td>
+      <td class="n" data-l="Adults">{{ e.adults }}</td>
+      <td class="n" data-l="Children">{{ e.children }}</td>
+      <td class="n" data-l="Infants">{{ e.infants }}</td>
+      <td data-l="Received">{{ e.created|date:"j M, g:i a" }}</td>
+      <td class="act"><form method="post" action="{% url 'set_answered' e.pk %}">{% csrf_token %}
+        <input type="hidden" name="answered" value="{% if e.answered %}0{% else %}1{% endif %}"><input type="hidden" name="show" value="{{ show }}"><input type="hidden" name="q" value="{{ search }}"><input type="hidden" name="page" value="{{ page.number }}">
+        <button{% if not e.answered %} class="main"{% endif %}>{% if e.answered %}Mark as new{% else %}Mark answered{% endif %}</button></form></td>
+    </tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if page.paginator.num_pages > 1 %}<p class="pages">
+    {% if page.has_previous %}<a href="?show={{ show }}&amp;q={{ search|urlencode }}&amp;page={{ page.previous_page_number }}">Newer</a>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?show={{ show }}&amp;q={{ search|urlencode }}&amp;page={{ page.next_page_number }}">Older</a>{% endif %}
+  </p>{% endif %}
+  {% else %}
+  <div class="empty">{% if search %}<h2>No match for "{{ search }}"</h2><p>Try part of the name or phone number, or <a href="?show=all">see all enquiries</a>.</p>
+  {% elif total and show == "new" %}<h2>All caught up</h2><p>Every enquiry has been answered. <a href="?show=all">See all enquiries</a></p>
+  {% elif total %}<h2>Nothing answered yet</h2><p>Enquiries move here when you mark them as answered.</p>
+  {% else %}<h2>No enquiries yet</h2><p>They appear here as soon as a guest sends the form on the website.</p>{% endif %}</div>
+  {% endif %}
+</main>
+{% endblock %}
