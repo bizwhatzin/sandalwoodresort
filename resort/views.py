@@ -38,7 +38,7 @@ def home(request):
         "deck": content.photo("deck", "Wooden balcony with long shadows and hills beyond the railing"),
         "balcony": content.photo("balcony", "Wooden armchairs on a balcony facing the hills"),
         "bed": content.photo("bed-window", "Double bed beside a large window looking out to the hills"),
-        "terrace": content.photo("terrace", "Open terrace with white tables facing the hills", tall=True),
+        "elephants": content.photo("elephants", "Wild elephants walking past the forest above the Anayirangal reservoir"),
         "corner": content.photo("corner-room", "Double bed under a wooden ceiling, with a balcony door open to the hills"),
     })
 

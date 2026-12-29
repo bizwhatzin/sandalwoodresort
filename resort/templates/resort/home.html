@@ -97,10 +97,10 @@
 
 <section class="nearby" id="nearby">
   <div>
-    <h2>Close by</h2>
+    <h2>Sightseeing</h2>
     <p class="ml"><span lang="ml">ആനയിറങ്കൽ</span></p>
-    <p>Anayirangal means the place where elephants come down. These places are around it. Ask us about timings before you set out.</p>
-    <figure data-show>{% include "resort/_photo.html" with p=terrace sizes="(max-width: 760px) 100vw, 38vw" %}</figure>
+    <p>Anayirangal means the place where elephants come down. Some of these places are close to it, and others make a day trip. Ask us about distances and timings before you set out.</p>
+    <figure data-show>{% include "resort/_photo.html" with p=elephants sizes="(max-width: 760px) 100vw, 38vw" %}</figure>
   </div>
   <dl data-show>{% for name, text in nearby %}<div style="--i:{{ forloop.counter0 }}"><dt>{{ name }}</dt><dd>{{ text }}</dd></div>{% endfor %}</dl>
 </section>
