@@ -21,6 +21,8 @@ OFFERS = [
     ("cup", "Stay, dine, unwind, rejuvenate"),
 ]
 
+SEAFOOD = ["Fresh prawns", "Crab masala", "Fresh fish fry", "Squid fry", "Seafood platter", "Kerala special fish curry"]
+
 # Cropped from the resort's poster. Replace both files with an original photo when you have one.
 BUILDING = photo("building", "The resort building on the hillside: white walls, green roof and long balconies")
 BUILDING.update(width=1184, height=816)

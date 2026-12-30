@@ -31,6 +31,9 @@ def home(request):
         "resort": settings.RESORT,
         "form": form,
         "offers": content.OFFERS,
+        "seafood": content.SEAFOOD,
+        # Stock photo, CC0: commons.wikimedia.org/wiki/File:Seafood_in_Jimbaran.jpg
+        "seafood_photo": content.photo("seafood", ""),
         "gallery": content.GALLERY,
         "nearby": content.NEARBY,
         "route": content.ROUTE,
