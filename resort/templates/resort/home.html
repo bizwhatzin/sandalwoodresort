@@ -133,7 +133,7 @@
   <img class="enquire-bg" src="{% static 'resort/img/valley-1600.webp' %}" alt="" loading="lazy">
   <div class="where">
     <h2>Come and stay</h2>
-    <p>Send your dates and we will get back to you, or call us.</p>
+    <p>Fill in your dates and WhatsApp opens with your message ready. Press send there to reach us, or call us.</p>
     <address>{{ resort.address }}<br><a class="phone" href="tel:{{ resort.phone_link }}">{{ resort.phone_display }}</a></address>
   </div>
   <form method="post" action="{% url 'home' %}#enquire">
@@ -146,7 +146,7 @@
       <div class="box">{{ f }}</div>
       {% for e in f.errors %}<p class="err">{{ e }}</p>{% endfor %}
     </div>{% endif %}{% endfor %}
-    <div class="send"><button class="btn solid">Send enquiry</button><p id="summary" aria-live="polite"></p></div>
+    <div class="send"><button class="btn solid">Continue on WhatsApp</button><p id="summary" aria-live="polite"></p></div>
   </form>
 </section>
 </main>
@@ -159,7 +159,6 @@
   <p class="foot-address">{{ resort.address }}</p>
   <ul>
     <li><a href="#stay">Stay</a></li><li><a href="#seafood">Seafood</a></li><li><a href="#photos">Photos</a></li><li><a href="#nearby">Nearby</a></li><li><a href="#route">Route</a></li>
-    <li><a href="{% url 'login' %}">Staff login</a></li>
   </ul>
 </footer>
 

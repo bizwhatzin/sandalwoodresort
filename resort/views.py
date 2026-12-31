@@ -1,5 +1,5 @@
 from datetime import timedelta
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from django.conf import settings
 from django.contrib import messages
@@ -19,13 +19,30 @@ from .models import Enquiry
 staff_only = user_passes_test(lambda user: user.is_active and user.is_staff, login_url="login")
 
 
+def whatsapp_link(enquiry):
+    """A WhatsApp chat with the resort, with the guest's enquiry already typed in."""
+    lines = [
+        f"Hello {settings.RESORT['name']}, I would like to enquire about a stay.",
+        "",
+        f"Name: {enquiry.name}",
+        f"Phone: {enquiry.phone}" if enquiry.phone else None,
+        f"Check-in: {enquiry.check_in:%d %b %Y}",
+        f"Check-out: {enquiry.check_out:%d %b %Y} ({enquiry.nights} night{'' if enquiry.nights == 1 else 's'})",
+        f"Adults: {enquiry.adults}",
+        f"Children (6 to 12 years): {enquiry.children}" if enquiry.children else None,
+        f"Infants (5 years and below): {enquiry.infants}" if enquiry.infants else None,
+    ]
+    text = "\n".join(line for line in lines if line is not None)
+    return f"https://wa.me/{settings.RESORT['whatsapp']}?text={quote(text, safe='')}"
+
+
 def home(request):
     form = EnquiryForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        if not form.cleaned_data["website"]:
-            form.save()
-        messages.success(request, "Enquiry sent. We will get back to you about your dates.")
-        return redirect(reverse("home") + "#enquire")
+        if form.cleaned_data["website"]:  # spam
+            return redirect("home")
+        # Nothing is stored here: the guest sends the message from their own WhatsApp.
+        return redirect(whatsapp_link(form.save(commit=False)))
 
     return render(request, "resort/home.html", {
         "resort": settings.RESORT,

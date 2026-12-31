@@ -26,6 +26,9 @@ RESORT = {
     "tagline": "Where the hills whisper, and the soul finds peace.",
     "phone_display": "+91 79071 09996",
     "phone_link": "+917907109996",
+    # Enquiries open a WhatsApp chat with this number: country code first, digits only.
+    # Temporary number. Change to 917907109996 once the resort phone is on WhatsApp.
+    "whatsapp": "919048401111",
     "address": "Anayirangal Dam, Sankarapandyanmedu, Munnar",
     # Replace with the resort's own Google Maps link when you have it.
     "map_url": "https://www.google.com/maps/dir/?api=1&origin=Munnar%2C+Kerala"

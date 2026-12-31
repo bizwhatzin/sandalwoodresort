@@ -212,5 +212,5 @@ $("#dates").addEventListener("submit", e => {
 $("#enquire form").addEventListener("input", sumUp);
 inn.addEventListener("change", sumUp);
 sumUp();
-$("#enquire form").addEventListener("submit", () => { send.disabled = true; send.textContent = "Sending enquiry"; });
-addEventListener("pageshow", () => { send.disabled = false; send.textContent = "Send enquiry"; });
+$("#enquire form").addEventListener("submit", () => { send.disabled = true; send.textContent = "Opening WhatsApp"; });
+addEventListener("pageshow", () => { send.disabled = false; send.textContent = "Continue on WhatsApp"; });
