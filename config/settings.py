@@ -5,7 +5,7 @@ Local use needs no configuration. For a live server set these environment variab
   DJANGO_SECRET_KEY=<long random text>
   DJANGO_ALLOWED_HOSTS=example.com,www.example.com
   DATABASE_URL=postgres://...   (without it, SQLite is used)
-On Vercel, debug is off by default and *.vercel.app addresses are allowed.
+On Vercel, debug is off by default and *.vercel.app and the resort domains are allowed.
 """
 import os
 from pathlib import Path
@@ -15,10 +15,27 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 ON_VERCEL = bool(os.environ.get("VERCEL"))
 DEBUG = os.environ.get("DJANGO_DEBUG", "0" if ON_VERCEL else "1") == "1"
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or ("local-development-only" if DEBUG else "")
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if h.strip()]
-CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h != "*"]
+
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
+    if h.strip()
+]
+
 if ON_VERCEL:
-    ALLOWED_HOSTS.append(".vercel.app")
+    for host in (
+        ".vercel.app",
+        "sandalwoodresortmunnar.com",
+        "www.sandalwoodresortmunnar.com",
+    ):
+        if host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(host)
+
+CSRF_TRUSTED_ORIGINS = [
+    f"https://{h.lstrip('.')}"
+    for h in ALLOWED_HOSTS
+    if h != "*"
+]
 
 # ---- Resort details used across the site. Edit these in one place. ----
 RESORT = {
